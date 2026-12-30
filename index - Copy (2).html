@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapsul Waktu 2027 ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;color:#f7f1dd;min-height:100vh;background:linear-gradient(180deg,#030718,#0b1a45 55%,#1d2f6f) fixed;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.page{position:relative;z-index:1;display:none;min-height:100vh;padding:32px 18px;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.page.active{display:flex}
+.page.show{opacity:1;transform:none}
+.card{width:100%;max-width:460px;padding:30px 22px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,215,130,.35);backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.star{font-size:52px;color:#ffd978;text-shadow:0 0 25px #ffcf5c;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.75}}
+h2{font-family:'Playfair Display',serif;color:#ffe3a1;margin-bottom:14px}
+.lead{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;margin:10px 0 22px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.timer div{background:rgba(0,0,0,.3);border-radius:14px;padding:12px 2px}
+.timer b{display:block;font-size:1.7rem;color:#ffd978}
+.timer span{font-size:.7rem}
+.girl{width:210px;margin-top:18px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+button,.btn{display:inline-block;margin-top:22px;padding:13px 28px;border:0;border-radius:50px;background:linear-gradient(135deg,#ffe29a,#f2b84b);color:#1a1640;font:500 1rem Poppins,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 22px rgba(255,200,80,.35)}
+button:disabled{opacity:.6}
+.hidden{display:none!important}
+.paper{background:#fbf3df;color:#3b2c25;border-radius:8px 22px 22px 8px;border-left:14px solid #8a4b3c;background-image:repeating-linear-gradient(transparent 0 33px,rgba(138,75,60,.18) 33px 34px)}
+.paper h2{color:#8a4b3c}
+.hand{font-family:'Dancing Script',cursive;font-size:1.65rem;line-height:34px}
+textarea,input{width:100%;margin-top:12px;padding:14px;border-radius:14px;border:1px solid rgba(255,215,130,.5);background:rgba(0,0,0,.3);color:#fff;font:300 1rem Poppins,sans-serif}
+textarea{min-height:170px;resize:vertical}
+#status{margin-top:14px;font-size:.9rem}
+.closing{font-family:'Playfair Display',serif;line-height:1.9;font-style:italic}
+#test{position:fixed;right:8px;bottom:8px;z-index:5;margin:0;width:30px;height:30px;padding:0;opacity:.2;box-shadow:none}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<section class="page" id="p1">
+  <div class="card">
+    <div class="star">★</div>
+    <p class="lead" id="lead">pesan ini baru bisa dibuka pas tahun berganti.</p>
+    <div class="timer">
+      <div><b id="d">00</b><span>Hari</span></div>
+      <div><b id="h">00</b><span>Jam</span></div>
+      <div><b id="m">00</b><span>Menit</span></div>
+      <div><b id="s">00</b><span>Detik</span></div>
+    </div>
+    <button id="open" class="hidden">📖 Buka Buku</button>
+    <svg class="girl" viewBox="0 0 220 230" role="img" aria-label="Gadis kecil membisikkan rahasia">
+      <rect x="20" y="4" width="180" height="38" rx="19" fill="#fff"/>
+      <path d="M100 40l10 16 10-16" fill="#fff"/>
+      <text x="110" y="28" text-anchor="middle" font-size="15" fill="#1a1640">Syuuuttt, rahasia</text>
+      <circle cx="60" cy="90" r="19" fill="#4a2c2a"/><circle cx="160" cy="90" r="19" fill="#4a2c2a"/>
+      <circle cx="110" cy="115" r="54" fill="#4a2c2a"/>
+      <path d="M70 225l18-60h44l18 60z" fill="#ff8fab"/>
+      <circle cx="110" cy="124" r="43" fill="#ffd9bd"/>
+      <path d="M67 115q8-44 55-33 27 6 31 33-35 0-52-21-10 17-34 21" fill="#4a2c2a"/>
+      <circle cx="93" cy="124" r="5" fill="#2b1b1b"/>
+      <path d="M120 124q7-7 14 0" stroke="#2b1b1b" stroke-width="3" fill="none"/>
+      <circle cx="82" cy="139" r="7" fill="#ff9d9d" opacity=".7"/><circle cx="138" cy="139" r="7" fill="#ff9d9d" opacity=".7"/>
+      <circle cx="110" cy="149" r="4" fill="#b8505a"/>
+      <path d="M135 200Q125 180 112 170" stroke="#ffd9bd" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M110 170v-30" stroke="#f6c3a3" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <div class="card paper">
+    <h2>Selamat Tahun Baru 2027 🎆</h2>
+    <p class="hand">selamat berbahagia di tahun yg baru sayangku, semoga hati mu selalu ada aku didalamnya ♡</p>
+    <button onclick="go('p3')">✍️ Tulis Balasan Untukku sayangku</button>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="card">
+    <h2>Balasan Darimu 💌</h2>
+    <p>Tulis kesan, pesan, atau harapanmu di tahun baru ini.</p>
+    <form id="form">
+      <input id="nama" placeholder="Nama panggilanmu" required>
+      <textarea id="pesan" placeholder="Sayangku, harapanku tahun ini..." required></textarea>
+      <button type="submit" id="send">Kirim Pesan</button>
+    </form>
+    <p id="status" aria-live="polite"></p>
+    <a id="gmail" class="btn hidden" target="_blank" rel="noopener">Kirim lewat Gmail</a>
+    <button id="next" class="hidden" onclick="go('p4')">Lanjut →</button>
+  </div>
+</section>
+
+<section class="page" id="p4">
+  <div class="card">
+    <div class="star">★</div>
+    <p class="closing">semoga di tahun yg baru, hari hari mu lebih bahagia dari sebelumnya, semoga harapan harapanmu perlahan lahan terkabulkan, semoga di tahun ini dan seterusnya kita bisa tetap bersama, aamiin.</p><br>
+    <p class="closing">dan disini aku ingin meminta maaf juga atas semua kesalahan-kesalahanku selama ini, maaf jikalau aku terlalu banyak memintamu untuk mengikuti keinginanku, maaf juga atas semua ego dan attitudeku, i'm so sorry for everything.</p><br>
+    <p class="hand">aku sayang kamu selamanya, semoga perasaan kita sama, dan tetap ada selamanya. i love u more akiiii ❤️</p>
+    <button onclick="go('p2')">Baca Suratnya Lagi</button>
+  </div>
+</section>
+
+<button id="test" title="Mode simulasi" aria-label="Mode simulasi">🔑</button>
+
+<script>
+// GANTI dengan alamat Gmail kamu
+const EMAIL = "meiyakiyu@gmail.com";
+const TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
+const $ = id => document.getElementById(id);
+
+function go(id) {
+  const old = document.querySelector('.page.active');
+  if (old) old.classList.remove('show');
+  setTimeout(() => {
+    if (old) old.classList.remove('active');
+    $(id).classList.add('active');
+    scrollTo(0, 0);
+    setTimeout(() => $(id).classList.add('show'), 30);
+  }, old ? 600 : 0);
+}
+
+let unlocked = false;
+function unlock() {
+  unlocked = true;
+  ['d','h','m','s'].forEach(i => $(i).textContent = '00');
+  $('lead').textContent = 'waktunya sudah tiba, selamat tahun baru! 🎉';
+  $('open').classList.remove('hidden');
+}
+function tick() {
+  if (unlocked) return;
+  const x = TARGET - Date.now();
+  if (x <= 0) return unlock();
+  const t = Math.ceil(x / 1000);
+  const v = { d: t / 86400, h: t / 3600 % 24, m: t / 60 % 60, s: t % 60 };
+  for (const k in v) $(k).textContent = String(Math.floor(v[k])).padStart(2, '0');
+}
+setInterval(tick, 500); tick(); go('p1');
+$('open').onclick = () => go('p2');
+$('test').onclick = unlock;
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const nama = $('nama').value, pesan = $('pesan').value;
+  $('send').disabled = true;
+  $('status').textContent = 'Mengirim...';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'Balasan Tahun Baru 💌', nama, pesan })
+    });
+    const data = await r.json();
+    if (!r.ok || String(data.success) !== 'true') throw new Error();
+    $('status').textContent = 'Pesanmu sudah terkirim 💛';
+    $('form').reset();
+    setTimeout(() => go('p4'), 1500);
+  } catch {
+    $('status').textContent = 'Belum terkirim otomatis. Coba lagi, atau kirim lewat Gmail.';
+    $('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL +
+      '&su=' + encodeURIComponent('Balasan Tahun Baru dari ' + nama) +
+      '&body=' + encodeURIComponent(pesan);
+    $('gmail').classList.remove('hidden');
+    $('next').classList.remove('hidden');
+  }
+  $('send').disabled = false;
+};
+
+// Bintang berkelip & kembang api
+const c = $('sky'), g = c.getContext('2d');
+let stars = [], sparks = [];
+function resize() {
+  c.width = innerWidth; c.height = innerHeight;
+  stars = Array.from({ length: 130 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.5 + .3, p: Math.random() * 7 }));
+}
+onresize = resize; resize();
+function firework() {
+  const x = Math.random() * c.width, y = Math.random() * c.height * .5, hue = Math.random() * 360;
+  for (let i = 0; i < 50; i++) {
+    const a = Math.PI * 2 * i / 50, v = Math.random() * 2.5 + 1;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue });
+  }
+}
+setInterval(() => { if (!document.hidden) firework(); }, 1100);
+function draw(t) {
+  g.clearRect(0, 0, c.width, c.height);
+  stars.forEach(s => {
+    g.fillStyle = `rgba(255,245,210,${.55 + .45 * Math.sin(t / 500 + s.p)})`;
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, 7); g.fill();
+  });
+  sparks = sparks.filter(p => p.life > 0);
+  sparks.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += .025; p.life -= .014;
+    g.fillStyle = `hsla(${p.hue},100%,70%,${Math.max(p.life, 0) * (.6 + Math.random() * .4)})`;
+    g.beginPath(); g.arc(p.x, p.y, 2, 0, 7); g.fill();
+  });
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
