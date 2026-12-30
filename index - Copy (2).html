@@ -49,7 +49,7 @@ textarea{min-height:170px;resize:vertical}
       <div><b id="m">00</b><span>Menit</span></div>
       <div><b id="s">00</b><span>Detik</span></div>
     </div>
-    <button id="open" class="hidden">📖 Buka Buku</button>
+    <button id="open" class="hidden">Buka Pesanku</button>
     <svg class="girl" viewBox="0 0 220 230" role="img" aria-label="Gadis kecil membisikkan rahasia">
       <rect x="20" y="4" width="180" height="38" rx="19" fill="#fff"/>
       <path d="M100 40l10 16 10-16" fill="#fff"/>
@@ -71,16 +71,16 @@ textarea{min-height:170px;resize:vertical}
 
 <section class="page" id="p2">
   <div class="card paper">
-    <h2>Selamat Tahun Baru 2027 🎆</h2>
+    <h2>Selamat Tahun Baru 2027</h2>
     <p class="hand">selamat berbahagia di tahun yg baru sayangku, semoga hati mu selalu ada aku didalamnya ♡</p>
-    <button onclick="go('p3')">✍️ Tulis Balasan Untukku sayangku</button>
+    <button onclick="go('p3')">Tulis Balasan Untukku sayangku</button>
   </div>
 </section>
 
 <section class="page" id="p3">
   <div class="card">
-    <h2>Balasan Darimu 💌</h2>
-    <p>Tulis kesan, pesan, atau harapanmu di tahun baru ini.</p>
+    <h2>Balasan Darimu untukku</h2>
+    <p>Tulis kesan, pesan, atau harapanmu di tahun baru ini yaa...</p>
     <form id="form">
       <input id="nama" placeholder="Nama panggilanmu" required>
       <textarea id="pesan" placeholder="Sayangku, harapanku tahun ini..." required></textarea>
@@ -97,7 +97,7 @@ textarea{min-height:170px;resize:vertical}
     <div class="star">★</div>
     <p class="closing">semoga di tahun yg baru, hari hari mu lebih bahagia dari sebelumnya, semoga harapan harapanmu perlahan lahan terkabulkan, semoga di tahun ini dan seterusnya kita bisa tetap bersama, aamiin.</p><br>
     <p class="closing">dan disini aku ingin meminta maaf juga atas semua kesalahan-kesalahanku selama ini, maaf jikalau aku terlalu banyak memintamu untuk mengikuti keinginanku, maaf juga atas semua ego dan attitudeku, i'm so sorry for everything.</p><br>
-    <p class="hand">aku sayang kamu selamanya, semoga perasaan kita sama, dan tetap ada selamanya. i love u more akiiii ❤️</p>
+    <p class="hand">aku sayang kamu selamanya, semoga perasaan kita sama, dan tetap ada selamanya. i love u more akiiii <3</p>
     <button onclick="go('p2')">Baca Suratnya Lagi</button>
   </div>
 </section>
@@ -125,7 +125,7 @@ let unlocked = false;
 function unlock() {
   unlocked = true;
   ['d','h','m','s'].forEach(i => $(i).textContent = '00');
-  $('lead').textContent = 'waktunya sudah tiba, selamat tahun baru! 🎉';
+  $('lead').textContent = 'waktunya sudah tiba, selamat tahun baru!';
   $('open').classList.remove('hidden');
 }
 function tick() {
